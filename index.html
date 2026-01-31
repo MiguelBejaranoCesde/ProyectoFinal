@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Registro Profesional</h1>
+        <p class="subtitle">Completa tu contraseña y confirma tu correo corporativo</p>
+
+        <!-- Usuario (predeterminado) -->
+        <div class="field">
+            <label for="username">Usuario</label>
+            <input type="text" id="username" readonly>
+        </div>
+
+        <!-- Correo corporativo (predeterminado) -->
+        <div class="field">
+            <label for="email">Correo Corporativo</label>
+            <input type="text" id="email" readonly>
+        </div>
+
+        <!-- Contraseña -->
+        <div class="field">
+            <label for="password">Contraseña</label>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Genera tu contraseña">
+                <i class="fa-solid fa-eye toggle-password" onclick="togglePassword()"></i>
+                <button class="generate-btn" onclick="generatePassword()">Generar</button>
+            </div>
+            <div class="strength-bar">
+                <div id="strengthFill"></div>
+            </div>
+            <div id="strengthText">0%</div>
+        </div>
+
+        <!-- Botón Continuar -->
+        <button id="continueBtn" class="continue-btn">Continuar</button>
+        <button id="backBtn" class="back-btn" onclick="goBack()">Volver</button>
+
+    </div>
+</body>
+</html>

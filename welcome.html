@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+    <div class="container">
+        <h1>¡Bienvenido!</h1>
+        <p class="subtext">Tus credenciales generadas son:</p>
+
+        <div class="info">
+            <label>Usuario</label>
+            <div class="info-box">
+                <span id="displayUsername"></span>
+            </div>
+        </div>
+
+        <div class="info">
+            <label>Contraseña</label>
+            <div class="info-box">
+                <span id="displayPassword"></span>
+            </div>
+        </div>
+
+        <div class="info">
+            <label>Correo Corporativo</label>
+            <div class="info-box">
+                <span id="displayEmail"></span>
+            </div>
+            <button id="backBtn" class="back-btn" onclick="goBack()">Volver</button>
+
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            document.getElementById("displayUsername").textContent = localStorage.getItem("createdUsername") || "";
+            document.getElementById("displayPassword").textContent = localStorage.getItem("createdPassword") || "";
+            document.getElementById("displayEmail").textContent = localStorage.getItem("createdEmail") || "";
+        }
+        function goBack() {
+    window.location.href = "index.html";
+}
+
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* Fondo animado elegante */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(270deg, #1a1f2e, #2b2f4a, #1a1f2e);
+    background-size: 600% 600%;
+    animation: gradientBG 25s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Contenedor glassmorphism profesional */
+.container {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    padding: 50px 40px;
+    border-radius: 25px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    max-width: 450px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+/* Títulos refinados */
+h1 {
+    font-size: 2.5rem;
+    color: #4db6ac; /* turquesa elegante */
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    color: #b0bec5; /* gris azulado */
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Campos de input */
+.field {
+    margin-bottom: 25px;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: slideIn 0.6s forwards;
+}
+
+.field:nth-child(2) { animation-delay: 0.2s; }
+.field:nth-child(3) { animation-delay: 0.4s; }
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #90a4ae;
+    margin-bottom: 6px;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #455a64;
+    font-size: 16px;
+    background: rgba(255,255,255,0.08);
+    color: #eceff1;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #4db6ac;
+    box-shadow: 0 0 12px rgba(77,182,172,0.6);
+    background: rgba(255,255,255,0.12);
+}
+
+/* Grupo de input con botones */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+}
+
+/* Icono ojo */
+.toggle-password {
+    cursor: pointer;
+    color: #90a4ae;
+    font-size: 20px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.toggle-password:hover {
+    color: #4db6ac;
+    transform: rotateY(180deg);
+}
+
+/* Botón generar */
+.generate-btn {
+    background: linear-gradient(135deg, #4db6ac, #26a69a);
+    border: none;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.generate-btn:hover {
+    background: linear-gradient(135deg, #26a69a, #00acc1);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* Barra de fuerza tipo burbuja profesional */
+.strength-bar {
+    height: 14px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px;
+    margin-top: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+#strengthFill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4db6ac, #81c784, #ffd54f);
+    border-radius: 14px;
+    position: relative;
+    transition: width 0.5s ease, background 0.5s ease;
+}
+
+#strengthFill::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--strength, 0%) - 10px);
+    width: 20px;
+    height: 20px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 50%;
+    animation: bubble 1s infinite ease-in-out;
+    transform: translateY(0);
+}
+
+@keyframes bubble {
+    0% { transform: translateY(0) scale(0.7); opacity: 0.5; }
+    50% { transform: translateY(-10px) scale(1); opacity: 1; }
+    100% { transform: translateY(0) scale(0.7); opacity: 0.5; }
+}
+
+#strengthText {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #b0bec5;
+    font-weight: 500;
+}
+
+/* Botón continuar profesional */
+.continue-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: rgba(77,182,172,0.5);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: not-allowed;
+    transition: all 0.3s ease;
+}
+
+.continue-btn.enabled {
+    background: linear-gradient(135deg, #4db6ac, #26a69a);
+    cursor: pointer;
+    animation: successBtn 0.5s ease;
+}
+
+.continue-btn.enabled:hover {
+    background: linear-gradient(135deg, #26a69a, #00acc1);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+/* Animaciones */
+@keyframes fadeIn { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+@keyframes slideIn { to {opacity:1; transform:translateY(0);} }
+@keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes successBtn { 0%{transform:scale(0.9);} 50%{transform:scale(1.05);} 100%{transform:scale(1);} }
+/* Botón Volver profesional */
+.back-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #4db6ac, #26a69a);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: linear-gradient(135deg, #26a69a, #00acc1);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
